@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bqxoiqvqfu55v"]
+
+[ext_resource type="PackedScene" uid="uid://cc37235kj4384" path="res://addons/maaacks_ui_sound_controller/base/scenes/autoloads/ui_sound_controller.tscn" id="1_base"]
+[ext_resource type="AudioStream" uid="uid://ducq6ox2ugdb2" path="res://assets/ui/audio/Audio/select_001.ogg" id="2_uhcsx"]
+[ext_resource type="AudioStream" uid="uid://c0nynqkhx4adh" path="res://assets/ui/audio/Audio/click_001.ogg" id="3_xrx42"]
+[ext_resource type="AudioStream" uid="uid://btgjftgqpq4nc" path="res://assets/ui/audio/Audio/switch_001.ogg" id="4_r5j2a"]
+
+[node name="UISoundController" instance=ExtResource("1_base")]
+button_hovered = ExtResource("2_uhcsx")
+button_pressed = ExtResource("3_xrx42")
+tab_changed = ExtResource("4_r5j2a")

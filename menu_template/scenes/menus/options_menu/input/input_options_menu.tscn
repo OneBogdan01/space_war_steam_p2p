@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwyompiir4vpl"]
+
+[ext_resource type="PackedScene" uid="uid://dp3rgqaehb3xu" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/input/input_options_menu.tscn" id="1_b6ygu"]
+[ext_resource type="Theme" uid="uid://dsc2fq03xgxv0" path="res://menu_template/resources/themes/input_list_theme.tres" id="2_6pu2c"]
+[ext_resource type="PackedScene" uid="uid://bp8o2jocwph2n" path="res://menu_template/scenes/menus/options_menu/input/input_icon_mapper.tscn" id="3_y3sxr"]
+
+[node name="Controls" unique_id=1009658943 instance=ExtResource("1_b6ygu")]
+
+[node name="InputActionsDeviceTable" parent="VBoxContainer/InputMappingContainer" parent_id_path=PackedInt32Array(1822865490) index="1" unique_id=1224713167 node_paths=PackedStringArray("input_icon_mapper")]
+theme = ExtResource("2_6pu2c")
+show_all_actions = false
+action_name_map = Dictionary[StringName, String]({
+&"move_up": "Move Up"
+})
+input_icon_mapper = NodePath("../../../InputIconMapper")
+
+[node name="InputActionsTable" parent="VBoxContainer/InputMappingContainer" parent_id_path=PackedInt32Array(1822865490) index="2" unique_id=1055016923 node_paths=PackedStringArray("input_icon_mapper")]
+input_icon_mapper = NodePath("../../../InputIconMapper")
+
+[node name="InputActionsTree" parent="VBoxContainer/InputMappingContainer" parent_id_path=PackedInt32Array(1822865490) index="3" unique_id=895077546 node_paths=PackedStringArray("input_icon_mapper")]
+input_icon_mapper = NodePath("../../../InputIconMapper")
+
+[node name="InputIconMapper" parent="." index="6" unique_id=157869134 instance=ExtResource("3_y3sxr")]

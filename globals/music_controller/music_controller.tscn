@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cr4rr8vp5qo18"]
+
+[ext_resource type="PackedScene" uid="uid://r5t485lr3p7t" path="res://addons/maaacks_music_controller/base/scenes/autoloads/music_controller.tscn" id="1_base"]
+
+[node name="MusicController" instance=ExtResource("1_base")]
+fade_out_duration = 1.0
+fade_in_duration = 1.0
