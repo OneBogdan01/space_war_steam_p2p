@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="BogiGodotTools"
-config/description="Code I reuse in my projects."
+config/name="Spacewar"
+config/description="Spacewar remake with multiplayer."
 config/version="0.0.1"
-config/tags=PackedStringArray("template")
+config/tags=PackedStringArray("2d", "network")
 run/main_scene="res://menu_template/scenes/opening/opening.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -26,9 +26,10 @@ buses/default_bus_layout="uid://chclo65aw2gn8"
 
 Screenshot="*uid://di8fvhynwhxf"
 FpsCounter="*uid://dq0guuqmhmbhe"
-SceneLoader="*res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
+SceneLoader="res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
 MusicController="*res://globals/music_controller/music_controller.tscn"
 UISoundController="*res://globals/ui_sound_controller/ui_sound_controller.tscn"
+Global="*uid://c7fsteo4vsfj3"
 
 [clean_copy_examples]
 
@@ -51,7 +52,20 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/maaacks_menus_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
+enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/godotsteam/plugin.cfg", "res://addons/maaacks_menus_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://addons/": "yellow",
+"res://assets/": "orange",
+"res://globals/": "red",
+"res://menu_template/": "blue",
+"res://scenes/": "green",
+"res://scripts/": "teal",
+"res://store_assets/": "purple",
+"res://template_scenes/": "pink"
+}
 
 [filesystem]
 
@@ -125,3 +139,9 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[steam]
+
+initialization/app_data/app_id=480
+initialization/processes/initialize_on_startup=true
+initialization/processes/embed_callbacks=true

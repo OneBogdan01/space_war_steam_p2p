@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://ck244wsn1nj50"]
+
+[ext_resource type="Script" uid="uid://cd534cjxvsjmw" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://btqjhuew58ef4" path="res://menu_template/scenes/menus/main_menu/main_menu.gd" id="2_tipki"]
+[ext_resource type="PackedScene" uid="uid://bpl52d5twmjga" path="res://menu_template/scenes/windows/main_menu_options_window.tscn" id="3_85g3d"]
+[ext_resource type="PackedScene" uid="uid://67cnm88gla1m" path="res://menu_template/scenes/windows/main_menu_credits_window.tscn" id="4_choun"]
+[ext_resource type="Script" uid="uid://bkwlopi4qn32o" path="res://addons/maaacks_menus_template/base/nodes/labels/config_name_label.gd" id="5_ya4ey"]
+[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/nodes/utilities/capture_focus.gd" id="6_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://b6bl3n5mp3m1e" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/option_control/list_option_control.tscn" id="7_85g3d"]
+[ext_resource type="Script" uid="uid://dmkubt2nsnsbn" path="res://addons/maaacks_menus_template/base/nodes/labels/config_version_label.gd" id="7_trceg"]
+[ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="8_a8y0u"]
+
+[node name="Main" type="Node" unique_id=1712036356]
+script = ExtResource("1_o5qli")
+
+[node name="Level" type="Node" parent="." unique_id=105276864]
+
+[node name="MultiplayerMenu" type="Control" parent="Level" unique_id=869232425]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_tipki")
+options_packed_scene = ExtResource("3_85g3d")
+credits_packed_scene = ExtResource("4_choun")
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="Level/MultiplayerMenu" unique_id=1141822549]
+process_mode = 3
+autoplay = true
+bus = &"Music"
+
+[node name="BackgroundTextureRect" type="TextureRect" parent="Level/MultiplayerMenu" unique_id=1940176448]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuContainer" type="MarginContainer" parent="Level/MultiplayerMenu" unique_id=396616752]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleMargin" type="MarginContainer" parent="Level/MultiplayerMenu/MenuContainer" unique_id=2112060331]
+layout_mode = 2
+theme_override_constants/margin_top = 24
+
+[node name="TitleContainer" type="Control" parent="Level/MultiplayerMenu/MenuContainer/TitleMargin" unique_id=556427956]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Level/MultiplayerMenu/MenuContainer/TitleMargin/TitleContainer" unique_id=359406872]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Spacewar"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_ya4ey")
+
+[node name="SubTitleMargin" type="MarginContainer" parent="Level/MultiplayerMenu/MenuContainer" unique_id=1510335937]
+layout_mode = 2
+theme_override_constants/margin_top = 92
+
+[node name="SubTitleContainer" type="Control" parent="Level/MultiplayerMenu/MenuContainer/SubTitleMargin" unique_id=930520368]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SubTitleLabel" type="Label" parent="Level/MultiplayerMenu/MenuContainer/SubTitleMargin/SubTitleContainer" unique_id=1037003361]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Subtitle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsMargin" type="MarginContainer" parent="Level/MultiplayerMenu/MenuContainer" unique_id=210553886]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 136
+theme_override_constants/margin_bottom = 8
+
+[node name="MenuButtonsContainer" type="Control" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin" unique_id=116448484]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuButtonsBoxContainer" type="BoxContainer" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer" unique_id=2017477786]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -104.0
+offset_right = 64.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+script = ExtResource("6_eb6dy")
+
+[node name="BackendOption" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=16284350 instance=ExtResource("7_85g3d")]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+lock_titles = true
+option_values = [&"Steam", &"Enet"]
+option_titles = Array[String](["Steam", "Enet"])
+option_name = "Multiplayer Backend"
+option_section = 4
+key = "MultiplayerBackend"
+section = "GameSettings"
+property_type = 21
+default_value = &"Steam"
+
+[node name="OptionLabel" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" index="0" unique_id=1854788461]
+visible = false
+size_flags_horizontal = 1
+size_flags_stretch_ratio = 0.0
+text = "Multiplayer Backend :"
+
+[node name="OptionButton" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" index="1" unique_id=264509485]
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 16
+alignment = 1
+selected = 0
+item_count = 2
+popup/item_0/text = "Steam"
+popup/item_0/id = 0
+popup/item_1/text = "Enet"
+popup/item_1/id = 1
+
+[node name="HostButton" type="Button" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=2044537792]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host Game"
+
+[node name="ConnectButton" type="Button" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=1638190195]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Connect Game"
+
+[node name="OptionsButton" type="Button" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=1486236076]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Options"
+
+[node name="CreditsButton" type="Button" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=301223169]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
+[node name="ExitButton" type="Button" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=1750454379]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"
+
+[node name="VersionMargin" type="MarginContainer" parent="Level/MultiplayerMenu" unique_id=1732528471]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VersionContainer" type="Control" parent="Level/MultiplayerMenu/VersionMargin" unique_id=1603969262]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VersionLabel" type="Label" parent="Level/MultiplayerMenu/VersionMargin/VersionContainer" unique_id=793266470]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v0.0.1"
+horizontal_alignment = 2
+script = ExtResource("7_trceg")
+
+[node name="ExitConfirmation" parent="Level/MultiplayerMenu" unique_id=912502155 instance=ExtResource("8_a8y0u")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 160)
+layout_mode = 1
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = 80.0
+ui_cancel_closes = false
+title = "Exit Game?"
+text = "Really exit the game?"
+
+[connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/OptionsButton" to="Level/MultiplayerMenu" method="_on_options_button_pressed"]
+[connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/CreditsButton" to="Level/MultiplayerMenu" method="_on_credits_button_pressed"]
+[connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ExitButton" to="Level/MultiplayerMenu" method="_on_exit_button_pressed"]
+[connection signal="confirmed" from="Level/MultiplayerMenu/ExitConfirmation" to="Level/MultiplayerMenu" method="_on_exit_confirmation_confirmed"]
+
+[editable path="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption"]

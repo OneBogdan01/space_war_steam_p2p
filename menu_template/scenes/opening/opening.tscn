@@ -8,6 +8,7 @@ atlas = ExtResource("2_5ncfi")
 region = Rect2(0, 0, 1024, 954)
 
 [node name="Opening" unique_id=1930105641 instance=ExtResource("1_tjbcx")]
+next_scene_path = "uid://ck244wsn1nj50"
 images = Array[Texture2D]([SubResource("AtlasTexture_mt0pi")])
 
 [node name="ImagesContainer" parent="." index="2" unique_id=1471559661]
