@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cd534cjxvsjmw" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://btqjhuew58ef4" path="res://menu_template/scenes/menus/main_menu/main_menu.gd" id="2_tipki"]
 [ext_resource type="PackedScene" uid="uid://bpl52d5twmjga" path="res://menu_template/scenes/windows/main_menu_options_window.tscn" id="3_85g3d"]
+[ext_resource type="PackedScene" uid="uid://vtb6nxwt773v" path="res://scenes/lobby.tscn" id="3_choun"]
 [ext_resource type="PackedScene" uid="uid://67cnm88gla1m" path="res://menu_template/scenes/windows/main_menu_credits_window.tscn" id="4_choun"]
 [ext_resource type="Script" uid="uid://bkwlopi4qn32o" path="res://addons/maaacks_menus_template/base/nodes/labels/config_name_label.gd" id="5_ya4ey"]
 [ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/nodes/utilities/capture_focus.gd" id="6_eb6dy"]
@@ -22,9 +23,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_tipki")
-max_number_player = null
-port_server = null
-game_scene_path = null
+lobby_packed_scene = ExtResource("3_choun")
 options_packed_scene = ExtResource("3_85g3d")
 credits_packed_scene = ExtResource("4_choun")
 confirm_exit = null
@@ -228,6 +227,9 @@ text = "Really exit the game?"
 [node name="ConnectionStatus" type="Label" parent="Level/MultiplayerMenu" unique_id=1495186183]
 unique_name_in_owner = true
 layout_mode = 0
+
+[node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=725843935]
+spawn_path = NodePath("../Level")
 
 [connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/HostButton" to="Level/MultiplayerMenu" method="_on_host_button_pressed"]
 [connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ConnectButton" to="Level/MultiplayerMenu" method="_on_connect_button_pressed"]

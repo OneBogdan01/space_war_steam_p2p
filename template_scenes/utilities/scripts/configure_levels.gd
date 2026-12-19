@@ -10,9 +10,7 @@ var next_level := ""
 
 func load_next_level() -> void:
 	var target: String = next_level if not next_level.is_empty() else MaaacksMenusTemplate.get_ending_scene_path()
-	SceneLoader.load_scene(target, true)
-	await SceneLoader.scene_loaded
-	SceneLoader.change_scene_to_resource()
+	Global.change_level(target)
 
 
 func _ready() -> void:

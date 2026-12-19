@@ -6,7 +6,7 @@ class_name Main
 
 
 func _ready() -> void:
-	Global.level_changed.connect(_on_change_level)
+	Global.change_level_to.connect(_on_change_level)
 
 
 func _on_change_level(new_level_path: String) -> void:
@@ -14,5 +14,5 @@ func _on_change_level(new_level_path: String) -> void:
 		child.queue_free()
 	var new_level_res: Resource = load(new_level_path)
 	if new_level_res:
-		var new_level = new_level_res.instatiate()
+		var new_level = new_level_res.instantiate()
 		level.add_child(new_level)

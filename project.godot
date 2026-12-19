@@ -26,7 +26,6 @@ buses/default_bus_layout="uid://chclo65aw2gn8"
 
 Screenshot="*uid://di8fvhynwhxf"
 FpsCounter="*uid://dq0guuqmhmbhe"
-SceneLoader="res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
 MusicController="*res://globals/music_controller/music_controller.tscn"
 UISoundController="*res://globals/ui_sound_controller/ui_sound_controller.tscn"
 Global="*uid://c7fsteo4vsfj3"
@@ -71,6 +70,10 @@ folder_colors={
 [filesystem]
 
 import/blender/enabled=false
+
+[global_group]
+
+lobby=""
 
 [gui]
 

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://vtb6nxwt773v"]
+
+[ext_resource type="Script" uid="uid://dhvoojs07a5hx" path="res://scenes/lobby.gd" id="1_7mxwi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qgdf6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dx3ka"]
+font_size = 64
+font_color = Color(0.67058825, 0.59607846, 0.8, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s46go"]
+font_size = 32
+font_color = Color(0.67058825, 0.59607846, 0.8, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Lobby" type="Node" unique_id=434429528]
+script = ExtResource("1_7mxwi")
+game_scene_path = "uid://cp3pvvok1p6tm"
+
+[node name="Background" type="ColorRect" parent="." unique_id=1775882547]
+material = SubResource("ShaderMaterial_qgdf6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1485977823]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=435753842]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1748344595]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1162117102]
+layout_mode = 2
+text = "COOTIES"
+label_settings = SubResource("LabelSettings_dx3ka")
+
+[node name="LobbyId" type="Label" parent="MarginContainer/VBoxContainer/TopBar" unique_id=541030943]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Lobby ID: 0"
+label_settings = SubResource("LabelSettings_s46go")
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=97706084]
+layout_mode = 2
+
+[node name="Players" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=982225234]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="Disconnect" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1280028545]
+modulate = Color(0.84313726, 0, 0.27058825, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Disconnect"
