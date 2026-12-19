@@ -30,3 +30,5 @@ key = "CameraShake"
 section = "VideoSettings"
 property_type = 3
 default_value = 1.0
+
+[editable path="VBoxContainer/ResolutionControl"]

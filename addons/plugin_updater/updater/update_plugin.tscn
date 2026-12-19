@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dq5d0bxm86cie"]
 
-[ext_resource type="Script" uid="uid://3gffrn4v6hju" path="res://addons/plugin_updater/updater/update_plugin.gd" id="1_s6qpc"]
+[ext_resource type="Script" uid="uid://brrbaidb1xwqb" path="res://addons/plugin_updater/updater/update_plugin.gd" id="1_s6qpc"]
 [ext_resource type="PackedScene" uid="uid://cejsq41gjq8vk" path="res://addons/plugin_updater/utilities/api_client.tscn" id="2_s6pdq"]
 [ext_resource type="PackedScene" uid="uid://cvs1njvxbu308" path="res://addons/plugin_updater/utilities/download_and_extract.tscn" id="3_s6pdq"]
-[ext_resource type="Script" uid="uid://bsy5732fxiqh8" path="res://addons/plugin_updater/updater/release_notes_label.gd" id="4_1amwf"]
+[ext_resource type="Script" uid="uid://c7yr072c2sba3" path="res://addons/plugin_updater/updater/release_notes_label.gd" id="4_1amwf"]
 
 [node name="UpdatePlugin" type="Node" unique_id=192125767]
 script = ExtResource("1_s6qpc")

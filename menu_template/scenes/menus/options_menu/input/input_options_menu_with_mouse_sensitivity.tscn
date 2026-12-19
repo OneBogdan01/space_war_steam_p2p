@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cb4n0nhw5sslt"]
 
-[ext_resource type="PackedScene" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/input/input_options_menu.tscn" id="1_3ehx6"]
-[ext_resource type="PackedScene" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/option_control/slider_option_control.tscn" id="2_0gl23"]
+[ext_resource type="PackedScene" uid="uid://dp3rgqaehb3xu" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/input/input_options_menu.tscn" id="1_3ehx6"]
+[ext_resource type="PackedScene" uid="uid://cl416gdb1fgwr" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/option_control/slider_option_control.tscn" id="2_0gl23"]
 
 [node name="Controls" unique_id=1972124152 instance=ExtResource("1_3ehx6")]
 
-[node name="VBoxContainer" parent="." index="0" unique_id=539297323]
+[node name="VBoxContainer" parent="." index="0" unique_id=1707398524]
 theme_override_constants/separation = 16
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" index="0" unique_id=1399429015]

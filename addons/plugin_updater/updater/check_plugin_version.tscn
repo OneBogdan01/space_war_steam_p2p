@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djimb0bei5nk6"]
 
-[ext_resource type="Script" uid="uid://df7kv2ejfyniy" path="res://addons/plugin_updater/updater/check_plugin_version.gd" id="1_aqelj"]
+[ext_resource type="Script" uid="uid://cx20st8j4psfg" path="res://addons/plugin_updater/updater/check_plugin_version.gd" id="1_aqelj"]
 [ext_resource type="PackedScene" uid="uid://cejsq41gjq8vk" path="res://addons/plugin_updater/utilities/api_client.tscn" id="2_5myc0"]
 
 [node name="CheckPluginVersion" type="Node" unique_id=2013017819]

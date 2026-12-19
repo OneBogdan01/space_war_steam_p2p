@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://belk1mfctnaij" path="res://menu_template/scenes/windows/game_over_menu.gd" id="2_vbknp"]
 [ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="3_yexdk"]
 
-[node name="GameOverMenu" instance=ExtResource("1_gadoo")]
+[node name="GameOverMenu" unique_id=1184450046 instance=ExtResource("1_gadoo")]
 process_mode = 3
 custom_minimum_size = Vector2(256, 312)
 offset_left = -128.0
@@ -22,34 +22,40 @@ update_content = true
 title = "Game Over"
 text = "Some helpul tip for less losing."
 
-[node name="BodyMargin" parent="ContentContainer/BoxContainer" index="1"]
+[node name="TitleLabel" parent="ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(1788474031) index="0" unique_id=1049966061]
+text = "Game Over"
+
+[node name="BodyMargin" parent="ContentContainer/BoxContainer" parent_id_path=PackedInt32Array(394030069) index="1" unique_id=590613964]
 propagate_maximum_size = false
 size_flags_vertical = 1
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="MenuButtonsMargin" parent="ContentContainer/BoxContainer" index="2"]
+[node name="DescriptionLabel" parent="ContentContainer/BoxContainer/BodyMargin/BoxContainer" parent_id_path=PackedInt32Array(1957884530) index="0" unique_id=617407155]
+text = "Some helpul tip for less losing."
+
+[node name="MenuButtonsMargin" parent="ContentContainer/BoxContainer" parent_id_path=PackedInt32Array(394030069) index="2" unique_id=1413292752]
 size_flags_vertical = 3
 
-[node name="CloseButton" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" index="0"]
+[node name="CloseButton" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="0" unique_id=314526102]
 visible = false
 
-[node name="RestartButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" index="1"]
+[node name="RestartButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="1" unique_id=1580677031]
 layout_mode = 2
 text = "Restart"
 
-[node name="MainMenuButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" index="2"]
+[node name="MainMenuButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="2" unique_id=263433532]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Main Menu"
 
-[node name="ExitButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" index="3"]
+[node name="ExitButton" type="Button" parent="ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" parent_id_path=PackedInt32Array(1371114575) index="3" unique_id=1126074828]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Exit Game"
 
-[node name="MainMenuConfirmation" parent="." index="1" instance=ExtResource("3_yexdk")]
+[node name="MainMenuConfirmation" parent="." index="1" unique_id=634281238 instance=ExtResource("3_yexdk")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(220, 0)
@@ -57,7 +63,7 @@ layout_mode = 2
 title = "Confirm Exit"
 text = "Exit to the main menu?"
 
-[node name="ExitConfirmation" parent="." index="2" instance=ExtResource("3_yexdk")]
+[node name="ExitConfirmation" parent="." index="2" unique_id=897138168 instance=ExtResource("3_yexdk")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

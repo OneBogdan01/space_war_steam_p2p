@@ -13,10 +13,13 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 5
 bbcode_enabled = true
-text = "
+text = "[b][font_size=48]Made by Bogdan Mocanu for the [url=https://20_games_challenge.gitlab.io/challenge/]20 games challange[/url][/font_size][/b]
+
 
 [b][font_size=48]Assets[/font_size][/b]
-Source: [url=https://kenney.nl/]Kenney[/url]  
+Used or modified from: 
+- [url=https://pixelfrog-assets.itch.io/tiny-swords]Tiny Swords[/url]
+- [url=https://kenney.nl/]Kenney[/url]  
 
 [b][font_size=32]Font[/font_size][/b]
 Monogram made by Vinícius Menézio (@vmenezio).

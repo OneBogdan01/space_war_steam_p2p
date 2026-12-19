@@ -7,6 +7,7 @@
 script = ExtResource("1_qwmaq")
 
 [node name="DestinationDialog" parent="." unique_id=1967756482 instance=ExtResource("2_ay5ui")]
+mode_overrides_title = true
 
 [connection signal="canceled" from="DestinationDialog" to="." method="_on_destination_dialog_canceled"]
 [connection signal="dir_selected" from="DestinationDialog" to="." method="_on_destination_dialog_dir_selected"]

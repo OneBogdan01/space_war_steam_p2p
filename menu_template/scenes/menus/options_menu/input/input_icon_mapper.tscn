@@ -428,7 +428,6 @@
 [ext_resource type="Texture2D" uid="uid://bjnensyrtw740" path="res://menu_template/assets/kenney_input-prompts/PlayStation Series/Vector/playstation_button_triangle.svg" id="426_ite4h"]
 
 [node name="InputIconMapper" unique_id=2136107125 instance=ExtResource("1_1ovyb")]
-intial_joypad_device = "Xbox"
 prioritized_strings = Array[String](["color"])
 replace_strings = {
 "Capslock": "Caps Lock",
@@ -444,6 +443,7 @@ replace_strings = {
 "Trigger R 2": "Right Trigger"
 }
 filtered_strings = Array[String](["keyboard", "color", "button", "arrow"])
+intial_joypad_device = "Xbox"
 matching_icons = {
 "0": ExtResource("10_6i4d2"),
 "1": ExtResource("11_ol77q"),

@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://67cnm88gla1m" path="res://menu_template/scenes/windows/main_menu_credits_window.tscn" id="4_choun"]
 [ext_resource type="Script" uid="uid://bkwlopi4qn32o" path="res://addons/maaacks_menus_template/base/nodes/labels/config_name_label.gd" id="5_ya4ey"]
 [ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/nodes/utilities/capture_focus.gd" id="6_eb6dy"]
-[ext_resource type="PackedScene" uid="uid://b6bl3n5mp3m1e" path="res://addons/maaacks_menus_template/base/nodes/menus/options_menu/option_control/list_option_control.tscn" id="7_85g3d"]
 [ext_resource type="Script" uid="uid://dmkubt2nsnsbn" path="res://addons/maaacks_menus_template/base/nodes/labels/config_version_label.gd" id="7_trceg"]
 [ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="8_a8y0u"]
 
@@ -23,8 +22,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_tipki")
+max_number_player = null
+port_server = null
+game_scene_path = null
 options_packed_scene = ExtResource("3_85g3d")
 credits_packed_scene = ExtResource("4_choun")
+confirm_exit = null
+signal_game_start = null
+signal_game_exit = null
 
 [node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="Level/MultiplayerMenu" unique_id=1141822549]
 process_mode = 3
@@ -65,7 +70,7 @@ anchor_right = 1.0
 offset_bottom = 67.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 48
-text = "Spacewar"
+text = "SpaceConflict"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("5_ya4ey")
@@ -119,26 +124,20 @@ alignment = 1
 vertical = true
 script = ExtResource("6_eb6dy")
 
-[node name="BackendOption" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=16284350 instance=ExtResource("7_85g3d")]
+[node name="BackendOption" type="HBoxContainer" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=16284350]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-lock_titles = true
-option_values = [&"Steam", &"Enet"]
-option_titles = Array[String](["Steam", "Enet"])
-option_name = "Multiplayer Backend"
-option_section = 4
-key = "MultiplayerBackend"
-section = "GameSettings"
-property_type = 21
-default_value = &"Steam"
 
-[node name="OptionLabel" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" index="0" unique_id=1854788461]
-visible = false
-size_flags_horizontal = 1
+[node name="OptionLabel" type="Label" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" unique_id=1854788461]
+unique_name_in_owner = true
+layout_mode = 2
 size_flags_stretch_ratio = 0.0
 text = "Multiplayer Backend :"
+vertical_alignment = 1
 
-[node name="OptionButton" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" index="1" unique_id=264509485]
+[node name="Backend" type="OptionButton" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" unique_id=264509485]
+unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.0
 theme_override_font_sizes/font_size = 16
@@ -174,6 +173,12 @@ text = "Credits"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Exit"
+
+[node name="NewGameButton" type="Button" parent="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=1787612181]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Host Game"
 
 [node name="VersionMargin" type="MarginContainer" parent="Level/MultiplayerMenu" unique_id=1732528471]
 layout_mode = 1
@@ -220,9 +225,13 @@ ui_cancel_closes = false
 title = "Exit Game?"
 text = "Really exit the game?"
 
+[node name="ConnectionStatus" type="Label" parent="Level/MultiplayerMenu" unique_id=1495186183]
+unique_name_in_owner = true
+layout_mode = 0
+
+[connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/HostButton" to="Level/MultiplayerMenu" method="_on_host_button_pressed"]
+[connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ConnectButton" to="Level/MultiplayerMenu" method="_on_connect_button_pressed"]
 [connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/OptionsButton" to="Level/MultiplayerMenu" method="_on_options_button_pressed"]
 [connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/CreditsButton" to="Level/MultiplayerMenu" method="_on_credits_button_pressed"]
 [connection signal="pressed" from="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ExitButton" to="Level/MultiplayerMenu" method="_on_exit_button_pressed"]
 [connection signal="confirmed" from="Level/MultiplayerMenu/ExitConfirmation" to="Level/MultiplayerMenu" method="_on_exit_confirmation_confirmed"]
-
-[editable path="Level/MultiplayerMenu/MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption"]

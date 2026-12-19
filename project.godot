@@ -10,12 +10,12 @@ config_version=5
 
 [application]
 
-config/name="Spacewar"
+config/name="SpaceConflict"
 config/description="Spacewar remake with multiplayer."
 config/version="0.0.1"
 config/tags=PackedStringArray("2d", "network")
 run/main_scene="res://menu_template/scenes/opening/opening.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [audio]
@@ -30,6 +30,7 @@ SceneLoader="res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader
 MusicController="*res://globals/music_controller/music_controller.tscn"
 UISoundController="*res://globals/ui_sound_controller/ui_sound_controller.tscn"
 Global="*uid://c7fsteo4vsfj3"
+SteamInit="*uid://gegs6uat11q8"
 
 [clean_copy_examples]
 
@@ -79,13 +80,45 @@ theme/custom="uid://cm7doovymjvn8"
 
 screenshot={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194332,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
-]
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194332,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
 }
 move_up={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":119,"location":0,"echo":false,"script":null)
-]
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 87,
+"key_label": 0,
+"unicode": 119,
+"location": 0,
+"echo": false,
+"script": null
+)]
 }
 
 [internationalization]
@@ -144,4 +177,3 @@ renderer/rendering_method.mobile="gl_compatibility"
 
 initialization/app_data/app_id=480
 initialization/processes/initialize_on_startup=true
-initialization/processes/embed_callbacks=true
