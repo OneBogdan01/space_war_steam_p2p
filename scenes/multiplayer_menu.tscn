@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://ce2v0cc8rivlr"]
+
+[ext_resource type="Script" uid="uid://btqjhuew58ef4" path="res://menu_template/scenes/menus/main_menu/main_menu.gd" id="1_46eya"]
+[ext_resource type="PackedScene" uid="uid://vtb6nxwt773v" path="res://scenes/lobby.tscn" id="2_k6fuu"]
+[ext_resource type="PackedScene" uid="uid://bpl52d5twmjga" path="res://menu_template/scenes/windows/main_menu_options_window.tscn" id="3_xfs0r"]
+[ext_resource type="PackedScene" uid="uid://67cnm88gla1m" path="res://menu_template/scenes/windows/main_menu_credits_window.tscn" id="4_iomnm"]
+[ext_resource type="Script" uid="uid://bkwlopi4qn32o" path="res://addons/maaacks_menus_template/base/nodes/labels/config_name_label.gd" id="5_kabt2"]
+[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/nodes/utilities/capture_focus.gd" id="6_2kgsa"]
+[ext_resource type="Script" uid="uid://dmkubt2nsnsbn" path="res://addons/maaacks_menus_template/base/nodes/labels/config_version_label.gd" id="7_f00m1"]
+[ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_menus_template/base/nodes/windows/confirmation_popup_window_panel.tscn" id="8_tfrns"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qgdf6"]
+font_size = 24
+font_color = Color(0.8414915, 0, 0.26916212, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="MultiplayerMenu" type="Control" unique_id=743631253]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_46eya")
+lobby_packed_scene = ExtResource("2_k6fuu")
+options_packed_scene = ExtResource("3_xfs0r")
+credits_packed_scene = ExtResource("4_iomnm")
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1926814037]
+process_mode = 3
+autoplay = true
+bus = &"Music"
+
+[node name="BackgroundTextureRect" type="TextureRect" parent="." unique_id=728828776]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuContainer" type="MarginContainer" parent="." unique_id=242666561]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleMargin" type="MarginContainer" parent="MenuContainer" unique_id=1211298789]
+layout_mode = 2
+theme_override_constants/margin_top = 24
+
+[node name="TitleContainer" type="Control" parent="MenuContainer/TitleMargin" unique_id=1298099014]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="MenuContainer/TitleMargin/TitleContainer" unique_id=1979389532]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "SpaceConflict"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_kabt2")
+
+[node name="SubTitleMargin" type="MarginContainer" parent="MenuContainer" unique_id=1157109344]
+layout_mode = 2
+theme_override_constants/margin_top = 92
+
+[node name="SubTitleContainer" type="Control" parent="MenuContainer/SubTitleMargin" unique_id=308355665]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SubTitleLabel" type="Label" parent="MenuContainer/SubTitleMargin/SubTitleContainer" unique_id=1098393065]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Subtitle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsMargin" type="MarginContainer" parent="MenuContainer" unique_id=502335379]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 136
+theme_override_constants/margin_bottom = 8
+
+[node name="MenuButtonsContainer" type="Control" parent="MenuContainer/MenuButtonsMargin" unique_id=437702360]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuButtonsBoxContainer" type="BoxContainer" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer" unique_id=240023292]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -104.0
+offset_right = 64.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+script = ExtResource("6_2kgsa")
+
+[node name="BackendOption" type="HBoxContainer" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=1591128679]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="OptionLabel" type="Label" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" unique_id=2114541373]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+text = "Multiplayer Backend :"
+vertical_alignment = 1
+
+[node name="Backend" type="OptionButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/BackendOption" unique_id=208518510]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 16
+alignment = 1
+selected = 0
+item_count = 2
+popup/item_0/text = "Steam"
+popup/item_0/id = 0
+popup/item_1/text = "Enet"
+popup/item_1/id = 1
+
+[node name="HostButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=571044021]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host Game"
+
+[node name="ConnectButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=2097299221]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Connect Game"
+
+[node name="OptionsButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=1508056655]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Options"
+
+[node name="CreditsButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=184453721]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
+[node name="ExitButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=904255048]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"
+
+[node name="NewGameButton" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" unique_id=142773995]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Host Game"
+
+[node name="VersionMargin" type="MarginContainer" parent="." unique_id=741153380]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VersionContainer" type="Control" parent="VersionMargin" unique_id=22776390]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VersionLabel" type="Label" parent="VersionMargin/VersionContainer" unique_id=1148870150]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "v0.0.1"
+horizontal_alignment = 2
+script = ExtResource("7_f00m1")
+
+[node name="ExitConfirmation" parent="." unique_id=1482267070 instance=ExtResource("8_tfrns")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 160)
+layout_mode = 1
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = 80.0
+ui_cancel_closes = false
+title = "Exit Game?"
+text = "Really exit the game?"
+
+[node name="ConnectionStatus" type="Label" parent="." unique_id=2119547475]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="GameLobbies" type="VBoxContainer" parent="." unique_id=2072483477]
+layout_mode = 0
+size_flags_vertical = 3
+
+[node name="Enet" type="HBoxContainer" parent="GameLobbies" unique_id=1342887448]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="IPAddress" type="LineEdit" parent="GameLobbies/Enet" unique_id=1996725275]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter Ip Address to Connect To"
+
+[node name="Connect" type="Button" parent="GameLobbies/Enet" unique_id=573387338]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Connect"
+
+[node name="Back" type="Button" parent="GameLobbies/Enet" unique_id=334318900]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
+[node name="Steam" type="VBoxContainer" parent="GameLobbies" unique_id=444771322]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="GameLobbies/Steam" unique_id=2039935800]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameLobbies/Steam/PanelContainer" unique_id=1311862817]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="GameLobbies/Steam/PanelContainer/VBoxContainer" unique_id=1565233580]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LobbyList" type="VBoxContainer" parent="GameLobbies/Steam/PanelContainer/VBoxContainer/ScrollContainer" unique_id=757512173]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameLobbies/Steam" unique_id=2146467572]
+layout_mode = 2
+
+[node name="Refresh" type="Button" parent="GameLobbies/Steam/HBoxContainer" unique_id=1909744255]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Refresh"
+
+[node name="Back" type="Button" parent="GameLobbies/Steam/HBoxContainer" unique_id=2035161659]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
+[node name="ConnectionStatus" type="Label" parent="GameLobbies" unique_id=36645294]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_qgdf6")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ConnectButton" to="." method="_on_connect_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="confirmed" from="ExitConfirmation" to="." method="_on_exit_confirmation_confirmed"]

@@ -7,9 +7,59 @@ enum MultiplayerBackend { STEAM, ENET }
 
 @export var lobby_packed_scene: PackedScene
 @onready var connection_status: Label = %ConnectionStatus
+@onready var host_game: Button = %HostButton
+@onready var lobby_list: VBoxContainer = %LobbyList
 
 # TODO line edit
 var ip_address = 0
+
+
+func _ready() -> void:
+	if not SteamInit.steam_running:
+		# host_game.disabled = true
+		# join_game.disabled = true
+		backend.selected = 0
+	else:
+		Steam.lobby_match_list.connect(_on_lobby_match_list)
+		Steam.lobby_created.connect(_on_lobby_created)
+		Steam.lobby_joined.connect(_on_lobby_joined)
+
+	# Focus the first button so controllers can navigate the menu
+	host_game.grab_focus()
+
+
+func _on_lobby_match_list(lobbies: Array) -> void:
+	print("Lobbies Found: %s" % lobbies.size())
+
+	var first_button: Button = null
+
+	for lobby_id: int in lobbies:
+		var lobby_name: String = Steam.getLobbyData(lobby_id, "name")
+		var lobby_players: int = Steam.getNumLobbyMembers(lobby_id)
+
+		# Create join lobby button
+		var lobby_button: Button = Button.new()
+		lobby_button.text = "%s - %d players" % [lobby_name, lobby_players]
+		lobby_button.name = "lobby_" + str(lobby_id)
+		lobby_button.add_to_group("lobby_button")
+		lobby_button.pressed.connect(join_lobby.bind(lobby_id))
+		lobby_list.add_child(lobby_button)
+
+		if first_button == null:
+			first_button = lobby_button
+
+	# Focus the first lobby so controllers can pick one straight away
+	if first_button:
+		first_button.grab_focus()
+
+
+func join_lobby(lobby_id: int) -> void:
+	print("Attempting to join lobby %s" % lobby_id)
+
+	for lobby_button: Button in get_tree().get_nodes_in_group("lobby_button"):
+		lobby_button.disabled = true
+
+	Steam.joinLobby(lobby_id)
 
 
 func _on_connect_button_pressed() -> void:

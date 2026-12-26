@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://svtauwx3jatx"]
+
+[ext_resource type="Theme" uid="uid://oxn4h4ypbx2q" path="res://cooties.tres" id="1_fhcf2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qgdf6"]
+font_size = 24
+font_color = Color(0.8414915, 0, 0.26916212, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="GameLobbies" type="VBoxContainer" unique_id=1555690914]
+size_flags_vertical = 3
+
+[node name="Enet" type="HBoxContainer" parent="." unique_id=1289519045]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="IPAddress" type="LineEdit" parent="Enet" unique_id=282724909]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_fhcf2")
+placeholder_text = "Enter Ip Address to Connect To"
+
+[node name="Connect" type="Button" parent="Enet" unique_id=1386180721]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_fhcf2")
+text = "Connect"
+
+[node name="Back" type="Button" parent="Enet" unique_id=880928203]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_fhcf2")
+text = "Back"
+
+[node name="Steam" type="VBoxContainer" parent="." unique_id=1517230707]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Steam" unique_id=1282392480]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_fhcf2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Steam/PanelContainer" unique_id=1012785532]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Steam/PanelContainer/VBoxContainer" unique_id=2121420932]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LobbyList" type="VBoxContainer" parent="Steam/PanelContainer/VBoxContainer/ScrollContainer" unique_id=346025649]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Steam" unique_id=2074462063]
+layout_mode = 2
+
+[node name="Refresh" type="Button" parent="Steam/HBoxContainer" unique_id=169108686]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_fhcf2")
+text = "Refresh"
+
+[node name="Back" type="Button" parent="Steam/HBoxContainer" unique_id=2079641218]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_fhcf2")
+text = "Back"
+
+[node name="ConnectionStatus" type="Label" parent="." unique_id=1052174132]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_fhcf2")
+label_settings = SubResource("LabelSettings_qgdf6")
+horizontal_alignment = 1
