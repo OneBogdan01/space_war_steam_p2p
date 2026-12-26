@@ -73,3 +73,5 @@ modulate = Color(0.84313726, 0, 0.27058825, 1)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Disconnect"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Disconnect" to="." method="_on_disconnect_pressed"]

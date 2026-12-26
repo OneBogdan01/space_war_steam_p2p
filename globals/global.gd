@@ -105,7 +105,8 @@ func disconnect_from_game() -> void:
 	menu_open = false
 	clear_players()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
-	change_level("res://Scenes/MainMenu/main_menu.tscn")
+
+	change_level("res://scenes/multiplayer_menu.tscn")
 
 
 # Set player character selection via RPC

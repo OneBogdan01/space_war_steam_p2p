@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bpwlx5w1sc86s"]
+[gd_scene format=3 uid="uid://hbdym82slfqr"]
 
 [ext_resource type="PackedScene" uid="uid://c6k5nnpbypshi" path="res://addons/maaacks_menus_template/base/nodes/menus/main_menu/main_menu.tscn" id="1_cjr1t"]
 [ext_resource type="Script" uid="uid://btqjhuew58ef4" path="res://menu_template/scenes/menus/main_menu/main_menu.gd" id="2_3kf0m"]
