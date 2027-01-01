@@ -4,14 +4,25 @@ enum MultiplayerBackend { STEAM, ENET }
 @export var max_number_player := 8
 @export var port_server := 7777
 @onready var backend: OptionButton = %Backend
-
+@onready var game_buttons: BoxContainer = %MenuButtonsBoxContainer
+@onready var game_lobbies: VBoxContainer = %GameLobbies
 @export var lobby_packed_scene: PackedScene
 @onready var connection_status: Label = %ConnectionStatus
 @onready var host_game: Button = %HostButton
 @onready var lobby_list: VBoxContainer = %LobbyList
 
-# TODO line edit
-var ip_address = 0
+@onready var enet: HBoxContainer = %Enet
+@onready var steam: VBoxContainer = %Steam
+@onready var ip_address: LineEdit = %IPAddress
+@onready var refresh: Button = %Refresh
+@onready var connect_button: Button = %Connect
+
+
+func get_lobbies() -> void:
+	print("Requesting lobby list")
+	Steam.addRequestLobbyListDistanceFilter(Steam.LOBBY_DISTANCE_FILTER_WORLDWIDE)
+	Steam.addRequestLobbyListStringFilter("game", "SpaceConflict", Steam.LobbyComparison.LOBBY_COMPARISON_EQUAL)
+	Steam.requestLobbyList()
 
 
 func _ready() -> void:
@@ -26,6 +37,35 @@ func _ready() -> void:
 
 	# Focus the first button so controllers can navigate the menu
 	host_game.grab_focus()
+
+
+func _clear_lobby_list() -> void:
+	# Clear any created lobby buttons
+	for lobby_button: Button in lobby_list.get_children():
+		lobby_button.queue_free()
+
+
+func _on_refresh_pressed() -> void:
+	print("Refresh pressed")
+	_clear_lobby_list()
+	get_lobbies()
+
+
+func _on_back_pressed() -> void:
+	print("Back to menu")
+	_clear_lobby_list()
+	connection_status.text = ""
+
+	# Cancel any pending connection attempt
+	if Global.players_synced.is_connected(_on_players_synced):
+		Global.players_synced.disconnect(_on_players_synced)
+		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	if multiplayer.connection_failed.is_connected(_on_connection_failed):
+		multiplayer.connection_failed.disconnect(_on_connection_failed)
+
+	game_lobbies.hide()
+	game_buttons.show()
+	connect_button.grab_focus()
 
 
 func _on_lobby_match_list(lobbies: Array) -> void:
@@ -62,18 +102,21 @@ func join_lobby(lobby_id: int) -> void:
 	Steam.joinLobby(lobby_id)
 
 
-func _on_connect_button_pressed() -> void:
+func _on_connect_pressed() -> void:
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
-	var error: Error = peer.create_client(ip_address.text, port_server)
+	var error: Error = peer.create_client(ip_address.text, 7777)
 	if error:
-		print("Client Error %s" % error)
+		print("Client Error: %s" % error)
 		connection_status.text = "Client Error: %s" % error_string(error)
 		return
+
 	Global.ip_address = ip_address.text
 	multiplayer.multiplayer_peer = peer
+
+	# Wait for player data to sync from server before entering the lobby
 	connection_status.text = "Connecting..."
-	multiplayer.connection_failed.connect(_on_connection_failed)
-	Global.players_synced.connect(_on_players_synced)
+	multiplayer.connection_failed.connect(_on_connection_failed, CONNECT_ONE_SHOT)
+	Global.players_synced.connect(_on_players_synced, CONNECT_ONE_SHOT)
 
 
 func _on_host_button_pressed() -> void:
@@ -95,7 +138,7 @@ func _on_host_button_pressed() -> void:
 
 func _on_lobby_created(connected: int, lobby_id: int) -> void:
 	if connected == 1:
-		print("Created lobby %s", % lobby_id)
+		print("Created lobby %s" % lobby_id)
 		SteamInit.lobby_id = lobby_id
 		SteamInit.peer.host_with_lobby(lobby_id)
 		multiplayer.multiplayer_peer = SteamInit.peer
@@ -129,9 +172,46 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 	Global.players_synced.connect(_on_players_synced, CONNECT_ONE_SHOT)
 
 
-func _on_connection_failed():
-	pass
+func _on_connection_failed() -> void:
+	if Global.players_synced.is_connected(_on_players_synced):
+		Global.players_synced.disconnect(_on_players_synced)
+
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	connection_status.text = "Connection failed"
+
+	for lobby_button: Button in get_tree().get_nodes_in_group("lobby_button"):
+		lobby_button.disabled = false
+
+	# Restore controller focus after the failed attempt
+	if enet.visible:
+		connect_button.grab_focus()
+	elif lobby_list.get_child_count() > 0:
+		var first_lobby: Button = lobby_list.get_child(0) as Button
+		if first_lobby:
+			first_lobby.grab_focus()
+	else:
+		refresh.grab_focus()
 
 
-func _on_players_synced():
-	pass
+func _on_players_synced() -> void:
+	if multiplayer.connection_failed.is_connected(_on_connection_failed):
+		multiplayer.connection_failed.disconnect(_on_connection_failed)
+
+	Global.change_level(lobby_packed_scene.resource_path)
+
+
+func _on_join_button_pressed() -> void:
+	game_buttons.hide()
+	game_lobbies.show()
+	connection_status.text = ""
+
+	match backend.selected:
+		MultiplayerBackend.ENET:
+			enet.show()
+			steam.hide()
+			connect_button.grab_focus()
+		MultiplayerBackend.STEAM:
+			enet.hide()
+			steam.show()
+			refresh.grab_focus()
+			get_lobbies()

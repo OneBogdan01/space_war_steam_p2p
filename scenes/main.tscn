@@ -13,6 +13,4 @@ script = ExtResource("1_o5qli")
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=725843935]
 spawn_path = NodePath("../Level")
 
-[connection signal="pressed" from="Level/MultiplayerMenu/GameLobbies/Enet/Connect" to="Level/MultiplayerMenu" method="_on_connect_button_pressed"]
-
 [editable path="Level/MultiplayerMenu"]
